@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Discord Activity Demo</title>
+    <script type="module" src="/src/main.js"></script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Discord Activity Demo</h1>
+      <p class="sub">Tiny starter Activity: SDK ready, participants, and invite dialog.</p>
+
+      <section>
+        <h2>Status</h2>
+        <pre id="status">Booting…</pre>
+      </section>
+
+      <section>
+        <h2>Participants in this Activity instance</h2>
+        <ul id="participants"></ul>
+      </section>
+
+      <section class="row">
+        <button id="refresh">Refresh participants</button>
+        <button id="invite">Open invite dialog</button>
+      </section>
+    </main>
+  </body>
+</html>

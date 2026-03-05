@@ -8,6 +8,8 @@ A starter Discord Activity project built with Vite + `@discord/embedded-app-sdk`
 - Basic participant listing (`getInstanceConnectedParticipants`)
 - Native invite flow (`openInviteDialog`)
 - OAuth authorize + backend token exchange + `authenticate`
+- Authenticated identity fetch via `/users/@me`
+- Minimal shared Activity state demo (instance-scoped counter)
 - Clean starter structure for building richer Activities
 
 ## Prereqs

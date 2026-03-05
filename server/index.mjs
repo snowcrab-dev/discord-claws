@@ -9,6 +9,8 @@ const CLIENT_ID = process.env.VITE_DISCORD_CLIENT_ID;
 const CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET;
 const REDIRECT_URI = process.env.DISCORD_REDIRECT_URI || 'https://discord.com/activities';
 
+const sharedState = new Map();
+
 app.get('/api/config', (_req, res) => {
   res.json({
     clientId: CLIENT_ID || null,
@@ -51,6 +53,46 @@ app.post('/api/token', async (req, res) => {
   } catch (err) {
     return res.status(500).json({ error: err.message || 'Token exchange failed.' });
   }
+});
+
+app.get('/api/me', async (req, res) => {
+  try {
+    const auth = req.headers.authorization;
+    if (!auth?.startsWith('Bearer ')) {
+      return res.status(401).json({ error: 'Missing Bearer token.' });
+    }
+
+    const discordResp = await fetch('https://discord.com/api/users/@me', {
+      headers: {
+        Authorization: auth,
+      },
+    });
+
+    const data = await discordResp.json();
+    if (!discordResp.ok) {
+      return res.status(discordResp.status).json(data);
+    }
+
+    return res.json(data);
+  } catch (err) {
+    return res.status(500).json({ error: err.message || 'Failed to fetch /users/@me' });
+  }
+});
+
+app.get('/api/state/:instanceId', (req, res) => {
+  const { instanceId } = req.params;
+  const current = sharedState.get(instanceId) ?? { count: 0, updatedAt: Date.now() };
+  sharedState.set(instanceId, current);
+  res.json(current);
+});
+
+app.post('/api/state/:instanceId/increment', (req, res) => {
+  const { instanceId } = req.params;
+  const current = sharedState.get(instanceId) ?? { count: 0, updatedAt: Date.now() };
+  current.count += 1;
+  current.updatedAt = Date.now();
+  sharedState.set(instanceId, current);
+  res.json(current);
 });
 
 app.listen(PORT, () => {

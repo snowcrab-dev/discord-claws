@@ -18,8 +18,23 @@
       </section>
 
       <section>
+        <h2>Authenticated user (/users/@me)</h2>
+        <pre id="identity">Not authenticated yet.</pre>
+      </section>
+
+      <section>
         <h2>Participants in this Activity instance</h2>
         <ul id="participants"></ul>
+      </section>
+
+      <section>
+        <h2>Shared state demo (instance counter)</h2>
+        <p>Instance: <code id="instance-id">unknown</code></p>
+        <p>Counter: <strong id="shared-count">0</strong></p>
+        <div class="row">
+          <button id="increment">+1 Counter</button>
+          <button id="sync">Sync now</button>
+        </div>
       </section>
 
       <section class="row">

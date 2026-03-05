@@ -4,6 +4,7 @@ const CLIENT_ID = import.meta.env.VITE_DISCORD_CLIENT_ID;
 
 const statusEl = document.getElementById('status');
 const participantsEl = document.getElementById('participants');
+const authBtn = document.getElementById('auth');
 const refreshBtn = document.getElementById('refresh');
 const inviteBtn = document.getElementById('invite');
 
@@ -56,6 +57,33 @@ if (!CLIENT_ID) {
     }
   })();
 
+  const authenticate = async () => {
+    try {
+      const authRes = await sdk.commands.authorize({
+        client_id: CLIENT_ID,
+        response_type: 'code',
+        state: '',
+        prompt: 'none',
+        scope: ['identify'],
+      });
+
+      const tokenResp = await fetch('/api/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: authRes.code }),
+      });
+
+      const tokenJson = await tokenResp.json();
+      if (!tokenResp.ok) throw new Error(tokenJson.error || 'Token exchange failed');
+
+      await sdk.commands.authenticate({ access_token: tokenJson.access_token });
+      setStatus('✅ Authenticated (identify scope).');
+    } catch (err) {
+      setStatus(`Authentication failed: ${String(err.message || err)}`, true);
+    }
+  };
+
+  authBtn.addEventListener('click', authenticate);
   refreshBtn.addEventListener('click', loadParticipants);
 
   inviteBtn.addEventListener('click', async () => {

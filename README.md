@@ -7,16 +7,41 @@ A starter Discord Activity project built with Vite + `@discord/embedded-app-sdk`
 - Embedded App SDK handshake (`sdk.ready()`)
 - Basic participant listing (`getInstanceConnectedParticipants`)
 - Native invite flow (`openInviteDialog`)
+- OAuth authorize + backend token exchange + `authenticate`
 - Clean starter structure for building richer Activities
 
-## Quick start
+## Prereqs
+
+- Node.js 20+
+- Discord app with Activities enabled
+- OAuth2 credentials from Discord Developer Portal
+
+## Setup
 
 ```bash
 npm install
 cp .env.example .env
-# set VITE_DISCORD_CLIENT_ID in .env
+# fill all env values in .env
+```
+
+Required env vars:
+
+- `VITE_DISCORD_CLIENT_ID`
+- `DISCORD_CLIENT_SECRET`
+- `DISCORD_REDIRECT_URI` (default: `https://discord.com/activities`)
+- `PORT` (default: `3001`)
+
+## Run
+
+```bash
 npm run dev
 ```
+
+This starts:
+- API server on `http://localhost:3001`
+- Vite web app on `http://localhost:5173`
+
+Vite proxies `/api/*` to the API server during local dev.
 
 ## Build
 

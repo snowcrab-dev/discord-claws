@@ -8,8 +8,30 @@ const PORT = process.env.PORT || 3001;
 const CLIENT_ID = process.env.VITE_DISCORD_CLIENT_ID;
 const CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET;
 const REDIRECT_URI = process.env.DISCORD_REDIRECT_URI || 'https://discord.com/activities';
+const LOG_HTTP = process.env.LOG_HTTP === '1';
 
 const sharedState = new Map();
+
+if (LOG_HTTP) {
+  app.use((req, _res, next) => {
+    console.log(`[http] ${req.method} ${req.url}`);
+    next();
+  });
+}
+
+app.get('/health', (_req, res) => {
+  res.json({
+    ok: true,
+    service: 'discord-claws-api',
+    time: new Date().toISOString(),
+    config: {
+      hasClientId: Boolean(CLIENT_ID),
+      hasClientSecret: Boolean(CLIENT_SECRET),
+      redirectUri: REDIRECT_URI,
+      logHttp: LOG_HTTP,
+    },
+  });
+});
 
 app.get('/api/config', (_req, res) => {
   res.json({
@@ -97,4 +119,5 @@ app.post('/api/state/:instanceId/increment', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`[discord-claws] API listening on :${PORT}`);
+  console.log(`[discord-claws] health check: http://localhost:${PORT}/health`);
 });

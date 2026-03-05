@@ -45,6 +45,10 @@ This starts:
 
 Vite proxies `/api/*` to the API server during local dev.
 
+## Full setup guide
+
+- See `DISCORD_ACTIVITY_SETUP.md` for complete multi-machine wiring + testing steps.
+
 ## Build
 
 ```bash
